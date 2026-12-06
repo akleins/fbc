@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="refresh" content="600">
+  <title>FBC Snowcam</title>
+  <style>
+    body {
+      background: #121212;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    img {
+      max-width: 100%;
+      max-height: 100vh;
+    }
+  </style>
+</head>
+<body>
+  <img id="cam" alt="FBC Snowcam">
+  <script>
+    document.getElementById('cam').src = 'latest.jpg?t=' + Date.now();
+  </script>
+</body>
+</html>

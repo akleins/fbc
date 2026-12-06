@@ -1,0 +1,5 @@
+*
+!.gitignore
+!snowcam/
+!snowcam/latest.jpg
+!snowcam/index.html
