@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Live Stream</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #000;
+      color: #ccc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    .player-wrapper {
+      width: 100%;
+      max-width: 1280px;
+      aspect-ratio: 16 / 9;
+      display: none;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .notice {
+      text-align: center;
+      padding: 20px;
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+  <div id="notice" class="notice">No active stream link provided.</div>
+
+  <div id="wrapper" class="player-wrapper">
+    <iframe
+      id="yt-player"
+      title="Live Stream Player"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const rawId = params.get("v") || "";
+    const cleanId = rawId.replace(/[^a-zA-Z0-9_-]/g, "");
+
+    if (cleanId.length === 11) {
+      document.getElementById("notice").style.display = "none";
+      document.getElementById("wrapper").style.display = "block";
+      document.getElementById("yt-player").src =
+        "https://youtube.com" + cleanId + "?rel=0";
+    }
+  </script>
+</body>
+</html>
